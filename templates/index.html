@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>QR пропуск</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Школьный пропуск</h1>
+
+    <!-- ВЫБОР -->
+    <select id="district">
+        <option>Выберите округ</option>
+        {% for d in districts %}
+        <option value="{{ d[0] }}">{{ d[1] }}</option>
+        {% endfor %}
+    </select>
+
+    <select id="school"></select>
+    <select id="class"></select>
+    <select id="student"></select>
+
+    <!-- КАРТОЧКА -->
+    <div class="student-card">
+        <div class="info-row">
+            <span class="info-label">Округ</span>
+            <span class="info-value" id="districtValue"></span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Школа</span>
+            <span class="info-value" id="schoolValue"></span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Класс</span>
+            <span class="info-value" id="classValue"></span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Ученик</span>
+            <span class="info-value student-name" id="studentFullName"></span>
+        </div>
+    </div>
+
+    <button onclick="generateQR()">Получить QR</button>
+
+    <!-- QR -->
+    <div class="qr-section">
+        <img id="qr">
+    </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

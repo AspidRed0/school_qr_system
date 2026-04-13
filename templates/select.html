@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Выбор школы</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Выберите школу</h1>
+
+<form action="/qr" method="post">
+
+    <label>Школа:</label>
+    <select name="school" id="schoolSelect">
+        {% for s in schools %}
+        <option value="{{ s[0] }}">{{ s[1] }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Ученик:</label>
+    <select name="student">
+        <option value="1">Иван Иванов</option>
+        <option value="2">Анна Петрова</option>
+    </select>
+
+    <button>Получить QR</button>
+</form>
+
+</body>
+</html>
